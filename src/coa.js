@@ -12,7 +12,7 @@ export const DEFAULT_COA = [
   ['2200', 'Salaries payable', 'liability', 'مرتبات مستحقة'],
   ['2210', 'Social insurance payable', 'liability', 'تأمينات اجتماعية مستحقة'],
   ['2220', 'Income tax withheld payable', 'liability', 'ضريبة دخل محجوزة'],
-  ['3000', "Owner's equity", 'equity'],
+  ['3000', "Owner's equity", 'equity', 'رأس مال المالك'],
   ['3100', 'Retained earnings', 'equity', 'أرباح مرحّلة'],
   ['4000', 'Sales revenue', 'revenue', 'إيرادات المبيعات'],
   ['4100', 'Sales returns and discounts', 'revenue', 'مرتجعات وخصومات المبيعات'],
@@ -25,6 +25,6 @@ export const DEFAULT_COA = [
 export async function seedCoa(db, list = DEFAULT_COA) {
   for (const a of list) {
     await db.run(`INSERT INTO accounts (code,name,type,name_ar) VALUES (?,?,?,?)
-      ON CONFLICT(code) DO UPDATE SET name_ar = COALESCE(accounts.name_ar, excluded.name_ar)`, a);
+      ON CONFLICT(code) DO UPDATE SET name_ar = COALESCE(accounts.name_ar, excluded.name_ar)`, [a[0], a[1], a[2], a[3] ?? null]);
   }
 }
