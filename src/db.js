@@ -1,6 +1,9 @@
 import { createClient } from '@libsql/client';
 
 const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+  password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS accounts (
   code TEXT PRIMARY KEY, name TEXT NOT NULL,
   type TEXT NOT NULL CHECK (type IN ('asset','liability','equity','revenue','expense')),
